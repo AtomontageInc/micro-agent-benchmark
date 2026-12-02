@@ -1,0 +1,11 @@
+# id<TAB>match<TAB>expected<TAB>prompt
+# match: token = expected appears as a standalone word/number in the answer (case-insensitive)
+#        exact = whole answer (trimmed, trailing period removed) equals expected
+add-5-5	token	10	What is 5 + 5? Answer with just the number.
+add-12-30	token	42	What is 12 + 30? Answer with just the number.
+sub-20-7	token	13	What is 20 - 7? Answer with just the number.
+mul-6-7	token	42	What is 6 * 7? Answer with just the number.
+div-81-9	token	9	What is 81 / 9? Answer with just the number.
+add-neg	token	-3	What is 4 + (-7)? Answer with just the number.
+order-ops	token	14	What is 2 + 3 * 4? Answer with just the number.
+square-12	token	144	What is 12 squared? Answer with just the number.

@@ -1,0 +1,9 @@
+name: harness self-test
+on: [push, pull_request]
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./run.sh agents/oracle.sh
+      - run: "! ./run.sh agents/wrong.sh"

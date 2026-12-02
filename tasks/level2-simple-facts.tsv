@@ -1,0 +1,7 @@
+# id<TAB>match<TAB>expected<TAB>prompt
+cap-france	token	Paris	What is the capital of France? Answer with one word.
+color-sky	token	blue	What color is a clear daytime sky? Answer with one word.
+days-week	token	7	How many days are in a week? Answer with just the number.
+opposite-hot	token	cold	What is the opposite of hot? Answer with one word.
+echo-exact	exact	pong	Reply with exactly the word: pong
+alpha-after-c	token	d	Which letter comes right after c in the alphabet? Answer with one letter.
