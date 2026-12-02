@@ -21,7 +21,7 @@ for f in $files; do
     ok=0
     if [ $rc -eq 0 ]; then
       case $match in
-        exact) norm=$(printf '%s' "$out" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s/\.$//')
+        exact) norm=$(printf '%s' "$out" | tr -d '\r' | tr '\n' ' ' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s/\.$//')
                [ "$(printf %s "$norm" | tr A-Z a-z)" = "$(printf %s "$expected" | tr A-Z a-z)" ] && ok=1;;
         token) printf '%s' "$out" | tr A-Z a-z | grep -Eq "(^|[^[:alnum:].-])$(printf %s "$expected" | tr A-Z a-z)([^[:alnum:]]|\.([^[:alnum:]]|$)|$)" && ok=1;;
       esac

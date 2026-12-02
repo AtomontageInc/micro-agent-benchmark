@@ -30,3 +30,22 @@ AGENT=femtoclaw CX=$HOME/skycoin-cx/bin/cx A=$A ./run.sh -v agents/cx-agent.sh
 
 Agents: `femtoclaw`, `mimiclaw`, `zclaw`. Replies cut at max tokens are the
 usual failure for reasoning models; see the guide's troubleshooting section.
+
+## Open WebUI backend (Atomontage)
+
+```sh
+OPENWEBUI_KEY=$(cat ~/.config/openwebui.key) backendstore serve -memo=false \
+  -provider openai -upstream https://ai.atomontage.team/api/chat/completions \
+  -model Qwen3.8-Flash-Next -api-key-env OPENWEBUI_KEY -listen localhost:18080
+```
+
+## Results (2026-12-02, Qwen3.8-Flash-Next)
+
+| Agent | Live | Native replay | Wasm replay |
+|---|---|---|---|
+| femtoclaw | 14/14 | 14/14 | 14/14 |
+| mimiclaw | 14/14 | 14/14 | 14/14 |
+| zclaw | 14/14 | 14/14 | 14/14 |
+
+Recorded tapes are in `tapes/`; replay with `MODE=replay TAPEDIR=tapes` (add `WASM=1` for cx.wasm).
+Bug found and fixed: `exact` matching failed when the model led with blank lines.
