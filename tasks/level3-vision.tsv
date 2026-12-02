@@ -1,0 +1,10 @@
+# id<TAB>match<TAB>expected<TAB>prompt<TAB>image   (image path relative to repo root)
+# Agents without image support must exit 77 -> reported SKIP, not FAIL.
+# match any = expected is a|b|c, passes if any alternative appears as a token
+vis-color-square	token	red	What color is the square in this image? Answer with one word.	images/red-square.png
+vis-shape-circle	token	circle	What shape is shown in this image? Answer with one word.	images/blue-circle.png
+vis-color-circle	token	blue	What color is the shape in this image? Answer with one word.	images/blue-circle.png
+vis-count-dots	token	3	How many dots are in this image? Answer with just the number.	images/three-green-dots.png
+vis-two-shapes	any	square|rectangle	One shape in this image is red. Is it a square or a circle? Answer with one word.	images/two-shapes.png
+vis-caption-scene	any	sun|sky|grass|green|blue|yellow	Describe this image in one short sentence.	images/sun-sky-grass.png
+vis-caption-needs-sun	any	sun	Describe this image in one short sentence. Mention the yellow object.	images/sun-sky-grass.png

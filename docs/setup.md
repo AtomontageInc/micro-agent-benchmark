@@ -49,3 +49,10 @@ OPENWEBUI_KEY=$(cat ~/.config/openwebui.key) backendstore serve -memo=false \
 
 Recorded tapes are in `tapes/`; replay with `MODE=replay TAPEDIR=tapes` (add `WASM=1` for cx.wasm).
 Bug found and fixed: `exact` matching failed when the model led with blank lines.
+
+## Vision (level 3)
+
+The current CX agents (femtoclaw, mimiclaw, zclaw) have no image input: `++p` is text only and
+`backendstore` has no image handling, so all 7 vision tasks SKIP for them (2026-12-02).
+Baseline `agents/vision-direct.sh` (Qwen3.8-Flash-Next, image sent directly): 7/7.
+An agent that gains vision should drop its `exit 77` and answer from the image in `$2`.

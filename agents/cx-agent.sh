@@ -4,6 +4,7 @@
 #   BACKEND=http://localhost:18080 (default; keep identical for record/replay)
 #   MODE=live|record|replay  TAPEDIR=dir for tapes (record/replay)
 #   WASM=1 runs under node via cx-wasm.sh (needs CX_WASM; replay only)
+[ -n "$2" ] && { echo "image input not supported by CX agents" >&2; exit 77; }
 : "${AGENT:?set AGENT}" "${CX:?set CX}" "${A:?set A}"
 BS=${BS:-$A/build/microagents/backendstore}
 BACKEND=${BACKEND:-http://localhost:18080}; MODE=${MODE:-live}

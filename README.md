@@ -10,8 +10,8 @@ final answer can be tested.
 ## Run
 
 ```sh
-./run.sh agents/oracle.sh        # harness self-test: must be 14/14 PASS
-./run.sh agents/wrong.sh         # harness self-test: must be 0/14 PASS
+./run.sh agents/oracle.sh        # harness self-test: must be all PASS
+./run.sh agents/wrong.sh         # harness self-test: must be 0 PASS
 ./run.sh -v agents/cx-agent.sh   # a real agent (see docs/setup.md)
 ./run.sh -n add agents/cx-agent.sh   # only tasks whose id contains "add"
 ```
@@ -26,8 +26,13 @@ Tab-separated files in `tasks/`: `id  match  expected  prompt`.
 |---|---|---|
 | `level1-arithmetic.tsv` | 1 | `What is 5 + 5?`, `2 + 3 * 4` |
 | `level2-simple-facts.tsv` | 2 | capital of France, exact reply `pong` |
+| `level3-vision.tsv` | 3 | image color/shape/count, describe and caption an image |
 
-Match types: `token` (expected value appears as a standalone word or number,
+Vision tasks have a 5th column, an image path; the agent gets it as `$2`. An agent with no image
+support exits 77 and the task is reported `SKIP` (not FAIL). `agents/vision-direct.sh` is a
+baseline that sends the image straight to the model, to prove the tasks are solvable.
+
+Match types: `any` (one of `a|b|c` appears), `token` (expected value appears as a standalone word or number,
 case-insensitive, so `100` does not satisfy `10`) and `exact` (whole answer
 equals expected).
 
